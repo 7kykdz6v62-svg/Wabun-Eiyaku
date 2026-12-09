@@ -1,0 +1,986 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>二次考査 和文英訳</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: 1カラムの学習カード。上部に暗記度、下に出題。 */
+:root{
+  --bg:#edf0f6; --surface:#ffffff; --ink:#15203b; --muted:#5a6683; --line:#d5dbe8;
+  --accent:#2c49d6; --accent-ink:#ffffff; --accent-soft:#e3e8fd;
+  --ok:#0f7a58; --ok-soft:#ddf3ea; --ng:#be2f4a; --ng-soft:#fde5ea; --warn:#a86500; --warn-soft:#fdf0d6;
+  --lv0:#c9cfdd; --lv1:#d9475f; --lv2:#e4a336; --lv3:#4d75e0; --lv4:#1f9f74;
+  --font-ja:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif;
+  --font-en:'Newsreader','Georgia','Times New Roman',serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1324; --surface:#161f38; --ink:#e7ebf7; --muted:#9ba7c6; --line:#2a3658;
+  --accent:#8195ff; --accent-ink:#0d1324; --accent-soft:#222e5a;
+  --ok:#4fd6a0; --ok-soft:#133a30; --ng:#ff7a92; --ng-soft:#42202b; --warn:#f0b64e; --warn-soft:#3b2f12;
+  --lv0:#38446a; --lv1:#ff7a92; --lv2:#f0b64e; --lv3:#7f98ff; --lv4:#4fd6a0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1324; --surface:#161f38; --ink:#e7ebf7; --muted:#9ba7c6; --line:#2a3658;
+  --accent:#8195ff; --accent-ink:#0d1324; --accent-soft:#222e5a;
+  --ok:#4fd6a0; --ok-soft:#133a30; --ng:#ff7a92; --ng-soft:#42202b; --warn:#f0b64e; --warn-soft:#3b2f12;
+  --lv0:#38446a; --lv1:#ff7a92; --lv2:#f0b64e; --lv3:#7f98ff; --lv4:#4fd6a0; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-ja);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h2{font-size:1.02rem;margin:0 0 10px;font-weight:700}
+h2.gap{margin-top:18px}
+h3{font-size:.95rem;margin:18px 0 8px}
+.sub{font-weight:400;color:var(--muted);font-size:.82rem;margin-left:6px}
+p{margin:0}
+b{font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 16px;min-height:44px;touch-action:manipulation}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+button.danger{background:var(--ng);color:#fff;border-color:var(--ng);font-weight:700}
+button.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.note{color:var(--muted);font-size:.88rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:9px;min-height:40px;font-weight:500}
+.tabs button[aria-current="page"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.hero-main{display:flex;align-items:flex-end;gap:14px}
+.big{font-size:3.4rem;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.big small{font-size:1.2rem;margin-left:2px;color:var(--muted)}
+.hero-lab{color:var(--muted);font-size:.88rem;line-height:1.4}
+.hero-lab span{font-size:.8rem}
+.seg{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--lv0);gap:2px}
+.seg i{display:block;min-width:3px}
+.lv0{background:var(--lv0)}.lv1{background:var(--lv1)}.lv2{background:var(--lv2)}.lv3{background:var(--lv3)}.lv4{background:var(--lv4)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--muted)}
+.legend b{color:var(--ink);font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.rec{border-color:var(--accent);background:linear-gradient(var(--surface),var(--surface)) padding-box}
+.plan{font-size:1.05rem;margin-bottom:4px}
+.rec .primary{margin-top:14px;width:100%;min-height:52px;font-size:1.05rem}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.modes button{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:12px 14px;text-align:left}
+.modes button span{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;min-width:48px;padding:6px 14px;border-radius:999px;font-variant-numeric:tabular-nums}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.top{display:flex;align-items:center;gap:12px}
+.prog{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.cnt{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:.76rem;padding:2px 9px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.tag.ex{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:700}
+.tag.why.weak{background:var(--ng-soft);color:var(--ng);border-color:transparent}
+.tag.why.due{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.tag.why.new{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.pips{display:inline-flex;gap:3px;margin-left:auto}
+.pips i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.pips i.on{background:var(--lv4)}
+.where{font-size:.8rem;color:var(--muted)}
+.ja{font-size:1.45rem;line-height:1.65;font-weight:500;text-wrap:balance}
+.hint{font-size:.88rem;color:var(--warn)}
+.lab,label{font-size:.8rem;color:var(--muted);display:block}
+textarea{width:100%;font-family:var(--font-en);font-size:1.15rem;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--accent)}
+.wide{width:100%;min-height:52px;font-size:1.05rem}
+.kbd{font-size:.76rem;color:var(--muted);text-align:center}
+@media (pointer:coarse){.kbd{display:none}}
+.answer{background:var(--ok-soft);border-radius:10px;padding:12px 14px}
+.answer label{color:var(--ok);font-weight:700}
+.en{font-family:var(--font-en);font-size:1.3rem;line-height:1.5}
+details{margin-top:6px;font-size:.88rem;color:var(--muted)}
+summary{cursor:pointer;min-height:32px}
+details ul{margin:6px 0 0;padding-left:1.2em;font-family:var(--font-en);font-size:1.02rem;color:var(--ink)}
+.verdict{font-size:.86rem;color:var(--muted)}
+.verdict.ok{color:var(--ok);font-weight:700}
+.diff{display:flex;flex-direction:column;gap:6px;font-family:var(--font-en);font-size:1.05rem}
+.diff p{line-height:1.6}
+mark{border-radius:4px;padding:0 4px}
+mark.x{background:var(--ng-soft);color:var(--ng);text-decoration:line-through}
+mark.m{background:var(--warn-soft);color:var(--warn)}
+.judge-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;position:sticky;bottom:12px;z-index:5;padding:8px;margin-inline:-8px;background:var(--surface);border-radius:14px;box-shadow:0 -6px 16px rgba(0,0,0,.12)}
+.judge-btns button{min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:1.1rem;border-width:2px}
+.judge-btns span{font-size:.72rem;color:var(--muted)}
+@media (pointer:coarse){.judge-btns span{display:none}}
+.judge-btns .ng{background:var(--ng-soft);border-color:var(--ng);color:var(--ng)}
+.judge-btns .ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.undo{align-self:center;font-size:.86rem}
+.score{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.misslist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.misslist li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.misslist .ja{font-size:1.02rem}
+.misslist .en{font-size:1.05rem;color:var(--ok)}
+.mhead{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.wa{font-family:var(--font-en);font-size:.95rem;color:var(--ng)}
+.exlist{display:flex;flex-direction:column;gap:12px}
+.exrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.exname{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.exname span{font-size:.8rem;color:var(--muted)}
+.exrow .seg{grid-column:1/2;grid-row:2}
+.expct{grid-row:1/3;grid-column:2;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;line-height:1.3}
+.expct small{font-weight:400;color:var(--muted);font-size:.74rem}
+.sync{padding:0 4px}.sync.on{color:var(--ok)}.sync.err{color:var(--ng)}
+.sizer{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.sizer .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stepper{display:flex;gap:6px;align-items:center;margin-left:auto}
+.stepper button{min-width:46px;padding:6px 10px;font-size:1.2rem}
+.stepper input{width:84px;min-height:44px;text-align:center;font:inherit;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.stepper span{color:var(--muted);font-size:.88rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;max-width:calc(100% - 32px);z-index:20}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div id="app"></div>
+<script>
+const RAW = [
+["33", "1-1", "私たちは今日は忙しくない。", "We are not [aren't] busy today.", ["We're not busy today."], "否定文に書きかえる"],
+["33", "1-2", "ここではインターネットが使えません。", "You cannot [can't] use the Internet here.", [], "否定文に書きかえる"],
+["33", "1-3", "今朝、私は朝食を食べなかった。", "I did not [didn't] have breakfast this morning.", [], "否定文に書きかえる"],
+["33", "1-4", "私の母は、若いとき上手に泳ぐことができなかった。", "My mother could not [couldn't] swim well when she was young.", [], "否定文に書きかえる"],
+["33", "2-1", "私が生まれたのは横浜で、東京ではない。", "I was born in Yokohama, not in Tokyo.", [], ""],
+["33", "2-2", "今日、私には予定が何もない。", "I don't have any plans today.", [], ""],
+["33", "2-3", "彼女は彼に部屋で騒がないように頼んだ。", "She asked him not to be noisy in the room.", [], ""],
+["33", "2-4", "私は彼女に真実を伝えなかったことを後悔している。", "I regret not telling the truth to her.", [], ""],
+["33", "3-1", "私はその仕事について何も知らない。", "I don't know anything about the job.", [], ""],
+["33", "3-2", "私が学校から帰ると、母はときどき家にいないことがある。", "My mother is not always at home when I'm home from school.", [], ""],
+["33", "3-3", "昨夜のパーティーに来た人はあまり多くなかった。", "Not many people came to the party last night.", [], ""],
+["33", "4-1", "世の中のすべての本が子どもたちにとって役に立つわけではない。", "Not all of the books in the world are useful for children.", [], ""],
+["33", "4-2", "私はあなたと必ずしも同じ意見ではないが、その計画には反対しません。", "I don't necessarily agree with you, but I'm not against the plan.", [], ""],
+["33", "4-3", "あなたが英語を流ちょうに話すかどうかはそれほど問題ではない。", "It doesn't really matter if you speak English fluently.", [], ""],
+["33", "4-4", "私は本当にホラー映画を見たくない。", "I really don't want to watch horror movies.", [], ""],
+["33", "4-5", "問題なのは彼が失敗したことではなく、全力を尽くさなかったことです。", "The problem is not that he failed but that he didn't do his best.", [], ""],
+["33", "P1", "私は早く寝ないのでときどき叱られる。", "I'm sometimes scolded for not going to bed early [because I don't go to bed early].", [], ""],
+["33", "P2", "私はいつも夜更かしをしているわけではない。", "I don't always stay up late at night.", [], ""],
+["33", "P3", "深夜番組のすべてがおもしろいというわけではない。", "Not all (the [of the]) late-night programs are interesting.", [], ""],
+["33", "P4", "私は昨夜おもしろいテレビ番組をまったく見つけることができなかった。", "I couldn't find any interesting TV programs last night.", [], ""],
+["34", "1-1", "私は彼が有罪だとは信じていない。", "I don't believe he is guilty.", [], ""],
+["34", "1-2", "彼女がその知らせにがっかりしないといいのだが。", "I hope she won't be disappointed at the news.", [], ""],
+["34", "1-3", "私は天候が悪くなるとは思っていなかった。", "I didn't think the weather would turn bad.", [], ""],
+["34", "2-1", "「彼は議長に選ばれると思う？」「だめじゃないかな」", "\"Do you think he will be elected chairperson?\" \"I am afraid not.\"", [], ""],
+["34", "2-2", "「彼はその計画を実行できると思うかい？」「そうであってほしい」", "\"Do you think he will be able to carry out the plan?\" \"I hope so.\"", [], ""],
+["34", "2-3", "「ここに自転車を置いてもいいですか？」「ええ、かまいませんよ」", "\"Do you mind me parking my bike here?\" \"Of course not.\"", [], ""],
+["34", "2-4", "「昼食はもう食べた？」「いいや、まだだよ」", "\"Have you finished lunch yet?\" \"No, not yet.\"", [], ""],
+["34", "2-5", "「昨日彼女に会わなかった？」「うん、会わなかったよ」", "\"Didn't you meet her yesterday?\" \"No, I didn't.\"", [], ""],
+["34", "3-1a", "私は旅行に出かけるときはいつも、2、3冊の本を持っていく。", "Whenever I go on a trip, I take a few books with me.", [], ""],
+["34", "3-1b", "私は2、3冊の本を持たないで旅行に出かけることは決してない。", "I never [don't] go on a trip without taking a few books with me.", [], ""],
+["34", "3-2a", "彼が話していたことはとてもおもしろいとは言えなかった。", "What he was talking about was far from interesting.", [], "far from"],
+["34", "3-2b", "彼が話していたことはまったくおもしろくなかった。", "What he was talking about was anything but interesting.", [], "anything but"],
+["34", "3-3a", "彼女は決してそんなばかげたことを言う人ではない。", "She would never say such a silly thing.", [], "would never を使って"],
+["34", "3-3b", "彼女は決してそんなばかげたことを言う人ではない。", "She would be the last person to say such a silly thing.", [], "the last person to を使って"],
+["34", "3-4a", "彼らは、危険のない環境で子どもを育てたいと思っている。", "They want to raise their children in an environment without danger.", [], "without を使って"],
+["34", "3-4b", "彼らは、危険のない環境で子どもを育てたいと思っている。", "They want to raise their children in an environment free from danger.", [], "free from を使って"],
+["34", "3-5a", "彼はピアノとバイオリンの両方を弾ける。", "He can play both the piano and the violin.", [], ""],
+["34", "3-5b", "彼はピアノだけでなくバイオリンも弾ける。", "He can play not only the piano but also the violin.", [], ""],
+["34", "4-1", "彼は自分のためではなく、みんなのためにそれをした。", "He did it not for himself but for everyone.", [], ""],
+["34", "4-2", "彼女なら明日までにその記事を和訳するのは不可能ではないだろう。", "It won't be impossible for her to translate the article into Japanese by tomorrow.", [], ""],
+["34", "4-3", "まもなく太陽が昇るだろう。", "It won't be long before the sun rises.", [], ""],
+["34", "P1", "そうではないといいんだけど。", "I hope not.", [], ""],
+["34", "P2", "彼女は絶対にミスをしない人だよ。", "She would be the last person to make mistakes [a mistake].", [], ""],
+["34", "P3", "まもなく彼女は到着するだろう。", "It won't be long before she arrives.", [], "it を用いて"],
+["34", "P4", "彼女は遅刻するときは必ず僕たちに連絡するよ。", "She is never [never comes] late without contacting us.", [], "contact"],
+["34", "P5", "そうでなければ、何か彼女に起きたにちがいない。", "If not, something must have happened to her.", [], ""],
+["35", "1-1", "このラケットは誰のですか。", "Whose is this racket?", [], ""],
+["35", "1-2", "誰がこのケーキを作ったのですか。", "Who made this cake?", [], ""],
+["35", "1-3", "この前の日曜日は何をしましたか。", "What did you do last Sunday?", [], ""],
+["35", "1-4", "試合はどこで行われたのですか。", "Where was the game played?", [], ""],
+["35", "1-5", "私はいつそこにいなければいけませんか。", "When must I be there?", [], ""],
+["35", "1-6", "講義はどのくらい続くのですか。", "How long will the lecture go on?", [], ""],
+["35", "1-7", "あなたの娘さんはおいくつですか。", "How old is your daughter?", [], ""],
+["35", "1-8", "あなたの自転車はどれですか。", "Which is your bike?", [], ""],
+["35", "1-9", "今日ロンドンの天気はどうですか。", "How is the weather in London today?", [], ""],
+["35", "2-1", "あなたのお父さんは警察官ですよね？", "Your father is a police officer, isn't he?", [], ""],
+["35", "2-2", "今朝はそれほど寒くなかったですよね？", "It wasn't so cold this morning, was it?", [], ""],
+["35", "2-3", "彼女は私の電話番号を知らないですよね？", "She doesn't know my phone number, does she?", [], ""],
+["35", "2-4", "ホワイトさんは仕事でカナダへ行かなければならなかったのですよね？", "Ms. White had to go to Canada on business, didn't she?", [], ""],
+["35", "2-5", "スミスさん夫妻はまだ到着していないですよね？", "Mr. and Mrs. Smith haven't arrived yet, have they?", [], ""],
+["35", "3-1", "「今日は忙しくないのですか」「はい、忙しくありません」", "\"Aren't you busy today?\" \"No, I'm not [not busy].\"", [], ""],
+["35", "3-2", "「彼女は昨日学校に行かなかったのですか」「いいえ、行きましたよ」", "\"Didn't she go to school yesterday?\" \"Yes, she did.\"", [], ""],
+["35", "3-3", "「あなたはあまり肉は好きじゃないわよね？」「いいや、好きだよ」", "\"You don't like meat very much, do you?\" \"Yes, I do.\"", [], ""],
+["35", "4-1", "明日マラソンレースで勝つのは誰だと思いますか。", "Who do you think will win the marathon race tomorrow?", [], ""],
+["35", "4-2", "今晩私と一緒に夕食を食べませんか。", "Why don't you have dinner with me tonight?", [], ""],
+["35", "4-3", "いつ大災害が起こるか誰にもわかりません。", "Who knows when there will be a big disaster?", [], ""],
+["35", "P1", "あなたはどんな音楽が好きですか。", "What kind of music do you like [is your favorite]?", [], ""],
+["35", "P2", "あなたはそれを好きではないのですか。", "Don't you like it?", [], ""],
+["35", "P3", "明日、僕とコンサートに行きましょうよ。", "Why don't you [would you like to] go to the concert with me tomorrow?", ["How [What] about going to the concert with me tomorrow?"], "疑問文の形で"],
+["35", "P4", "あなたは自分のチケットはもう持っているのですよね？", "You already have your own ticket, don't you?", [], ""],
+["35", "P5", "そのチケットはいくらでしたか。", "How much was the ticket?", ["How much did the ticket cost?"], ""],
+["36", "1-1", "インターネットの発達で世界は狭くなった。", "The development of the Internet made the world smaller.", [], ""],
+["36", "1-2", "天気予報によれば、明日は雨のようです。", "The weather forecast says it is going to rain tomorrow.", [], ""],
+["36", "1-3", "10分ほど歩けば湖畔に出ます。", "About a ten-minute walk will bring you to the lakeside.", [], ""],
+["36", "1-4", "彼の態度を見れば、私たちの計画に関心のないことがわかる。", "His attitude shows he is not interested in our plan.", [], ""],
+["36", "2-1", "どんなこともあまり早く決めるな、ときちんと警告したぞ。", "I did warn you not to make any decisions too quickly.", [], ""],
+["36", "2-2", "いったいここで何をしているの？", "What on earth are you doing here?", [], ""],
+["36", "2-3", "私は母に何度も謝った。", "I apologized to my mother again and again [over and over (again)].", [], ""],
+["36", "2-4", "彼はまったく一言も言わなかった。", "He didn't say any words at all.", [], ""],
+["36", "2-5", "「私の父はたばこを吸いません」「私の父もそうです」", "\"My father doesn't smoke.\" \"Neither [Nor] does my father.\"", [], ""],
+["36", "2-6", "友だちに電話をしたのは今朝です。", "It was this morning that I called my friend.", [], ""],
+["36", "2-7", "「私は推理小説を読むのに興味があります」「私もそうです」", "\"I'm interested in reading mystery stories.\" \"So am I.\"", [], ""],
+["36", "2-8", "それはなんて不思議な話なのだろう！", "What a strange story it is!", [], ""],
+["36", "3-1", "今までこんなにおもしろい本は読んだことがない。", "Never have I read such an interesting book.", [], ""],
+["36", "3-2", "日本の以前の首都であった京都は、多くの観光客を引きつける。", "Kyoto, the former capital of Japan, attracts many tourists.", [], ""],
+["36", "3-3", "私が家に入るとすぐに電話が鳴った。", "No sooner had I entered the house than the telephone rang.", [], ""],
+["36", "3-4", "事態はますます好転しているという感じがする。", "I have a feeling that things are getting better and better.", [], ""],
+["36", "3-5", "昨夜はなんて激しく風が吹いたのだろう！", "How hard the wind blew last night!", [], ""],
+["36", "3-6", "私の大好きな歌手が来年来日するというニュースを聞いた。", "I heard the news that my favorite singer will come to Japan next year.", [], ""],
+["36", "P1", "何があなたをそんなに怒らせているの[どうしてそんなに怒っているの]？", "What makes you so angry?", [], ""],
+["36", "P2", "いったい何が起きたの？", "What on earth [in the world] (has) happened?", [], ""],
+["36", "P3", "冷蔵庫の中のケーキは私のだと何度も言ったわよ。", "I said again and again [over and over (again)] (that) the cake in the refrigerator [fridge] was mine.", ["I said (that) the cake in the refrigerator [fridge] was mine again and again [over and over (again)]."], ""],
+["36", "P4", "それを食べたのはお父さんだよ。", "It was [is] Dad that [who] ate it.", [], ""],
+["37", "1-1", "彼女は自分の飼いネコは自分の言うことを何でも理解していると思っていた。", "She thought that her cat understood everything she said.", [], "時制の一致"],
+["37", "1-2", "午後は晴れればいいなと思っていた。", "I hoped it would clear up in the afternoon.", [], "時制の一致"],
+["37", "1-3", "彼は自分は間違っていないと信じていた。", "He believed he wasn't wrong.", [], "時制の一致"],
+["37", "1-4", "彼女はその映画を見たことがないと言った。", "She said she had never seen the movie.", [], "時制の一致"],
+["37", "2-1", "彼女は私に「私は今のどが渇いている」と言った。", "She told me that she was thirsty then.", [], "間接話法で"],
+["37", "2-2", "彼は私に「僕はタイに2回行ったことがある」と言った。", "He told me that he had been to Thailand twice.", [], "間接話法で"],
+["37", "2-3", "彼女は私に「私は3年前に家を買いました」と言った。", "She told me that she had bought her house three years before.", [], "間接話法で"],
+["37", "2-4", "彼は彼女に「あなたの腕時計は明日までに直ります」と言った。", "He told her that her watch would be fixed by the next [following] day.", [], "間接話法で"],
+["37", "2-5", "メアリーは昨日、「私は明日会議に出席します」と言った。", "Mary said yesterday that she would attend the meeting today.", [], "間接話法で"],
+["37", "3-1", "ポールはエミリーに「あなたはこのバッグをどこで買いましたか」と言った。", "Paul asked Emily where she had bought that bag.", [], "間接話法で"],
+["37", "3-2", "ジムは私に「あなたはこの近くに住んでいますか」と言った。", "Jim asked me if [whether] I lived near there.", [], "間接話法で"],
+["37", "3-3", "スミス先生は彼らに「静かにして私の話を聞きなさい」と言った。", "Ms. Smith told [ordered / commanded] them to be quiet and (to) listen to her.", [], "間接話法で"],
+["37", "3-4", "兄[弟]は私に「僕の自転車を使うな」と言った。", "My brother told me not to use his bike.", [], "間接話法で"],
+["37", "3-5", "ある女の子が私に「駅に行く道を教えてください」と言った。", "A girl asked me to tell her the way to the station.", [], "間接話法で"],
+["37", "4-1", "ケイコは彼に、彼女のチームが試合に勝ったと言った。", "Keiko said to him, \"My team (has) won the match.\"", [], "直接話法に"],
+["37", "4-2", "母は私に「お腹が空いているの？」と言った。", "My mother asked me if [whether] I was hungry.", [], "間接話法に"],
+["37", "4-3", "姉[妹]は私に、宿題が終わり次第、私の部屋を掃除するように言った。", "My sister said to me, \"Clean your room as soon as you have finished your homework.\"", [], "直接話法に"],
+["37", "P1", "アヤは夫に彼女の荷物を運ぶように言った。", "Aya told her husband to carry her baggage.", [], "baggage"],
+["37", "P2", "彼は彼女にどこに行くのか尋ねた。", "He asked her where she [they] would go.", [], ""],
+["37", "P3", "「リサイクルショップに行くよ」と彼女は言った。", "She said, \"I'll [We'll] go to a second-hand shop.\"", [], "second-hand shop"],
+["37", "P4", "彼女の夫は彼女に荷物の中には何が入っているのか尋ねた。", "Her husband asked her what was inside [in] the baggage.", [], ""],
+["37", "P5", "「あなたの未使用の服を売るよ」とアヤは彼に言った。", "Aya said to him, \"I'll [We'll] sell your unused clothes.\"", [], "unused clothes"],
+["38", "1-1", "最初のコンピューターマウスは木製だった。", "The first computer mouse was made of wood.", [], ""],
+["38", "1-2", "その店には家具が実にたくさんある。", "There is so much furniture in the store.", [], ""],
+["38", "1-3", "数学の勉強の仕方について私に何かアドバイスをください。", "Please give me some advice about how to study math.", [], ""],
+["38", "1-4", "私は砂糖なしでコーヒーは飲みません。", "I don't drink coffee without sugar.", [], ""],
+["38", "1-5", "帰りにジャガイモをいくつか買わなければならない。", "We must buy some potatoes on our way home.", [], ""],
+["38", "1-6", "サンドイッチの中身はチキンがいい？", "Do you want some chicken in your sandwiches?", [], ""],
+["38", "1-7", "私はこのコンピューターについての情報が欲しい。", "I'd like some information about this computer.", [], ""],
+["38", "1-8", "そこにはタクシーで行ったほうがいいな。", "We'd better go there by taxi.", [], ""],
+["38", "2-1", "紙を2、3枚ください。", "Please give me a few pieces [sheets] of paper.", [], ""],
+["38", "2-2", "冷蔵庫には牛乳がまだ2本入っている。", "There are still two bottles [cartons] of milk in the refrigerator.", [], ""],
+["38", "2-3", "彼はガソリン30リットルの代金として3,000円払った。", "He paid 3,000 yen for thirty liters of gas.", [], ""],
+["38", "2-4", "彼は靴を10足も持っている。", "He has no less than ten pairs of shoes.", [], ""],
+["38", "3-1", "警察は容疑者を探している。", "The police are looking for the suspect.", [], ""],
+["38", "3-2", "あなたは次の駅で電車を乗り換える必要があります。", "You need to change trains at the next station.", [], ""],
+["38", "3-3", "2週間は彼らには長い休暇ではなかった。", "Two weeks wasn't a long vacation for them.", [], ""],
+["38", "3-4", "若者がいつも助言を必要としているわけではない。", "The young do not always need advice.", [], ""],
+["38", "4-1", "その少年にとって、友だちを作ることは容易ではなかった。", "Making friends wasn't easy for the boy.", [], ""],
+["38", "4-2", "この夏は、雨があまり多くなかった。", "We didn't have much rain this summer.", [], ""],
+["38", "4-3", "さまざまな民族が中国という国を構成している。", "Various peoples make up the nation of China.", [], ""],
+["38", "4-4", "サンドイッチを食べているうちに、息子の頬にタマゴがついた。", "My son had some egg on his cheek while eating a sandwich.", [], ""],
+["38", "P1", "あなたのおばあちゃんに贈り物を買いましょう。", "Let's get a gift for your grandma [get your grandma a gift].", [], "gift"],
+["38", "P2", "チョコレート1箱に対して、2,000円は高いわ。", "Two thousand yen for a box of chocolates is expensive.", ["Two thousand yen is expensive for a box of chocolates."], "for a box of chocolates"],
+["38", "P3", "彼女用にワインを1本と、私たち用にケーキを3切れ買うことにするわ。", "I'll buy a bottle of wine for her and three pieces of cake for us.", [], ""],
+["38", "P4", "それはいい考えね。", "That's [It's] a nice [good] idea.", [], ""],
+["38", "P5", "彼女はワインとチーズが大好きだよ。", "She loves wine and cheese [likes wine and cheese very much].", [], ""],
+["39", "1-1", "そのネコは泳ぐのが好きだが、一般的にネコというものは泳ぎが上手ではない。", "The cat likes to swim, but generally speaking, cats can't swim well.", [], ""],
+["39", "1-2", "これらの古本は無料です。その中のお好きなものをどれでもお持ちください。", "These old books are free. Take any of them you like.", [], ""],
+["39", "1-3", "彼女にはおじが2人いる。1人は神戸に、もう1人は東京に住んでいる。", "She has two uncles. One lives in Kobe and the other lives in Tokyo.", [], ""],
+["39", "1-4", "これらのシャツは私にぴったり合わない。別のを1つ試着したい。", "These shirts don't fit me. I want to try another.", [], ""],
+["39", "1-5", "肉好きもいれば、魚好きもいる。", "Some people like meat, and others like fish.", [], ""],
+["39", "1-6", "「あの選手たちを知っていますか」「ええ、何人かは知っていますが、その全員を知っているわけではありません」", "\"Do you know those players?\" \"Yes, I know some, but not all of them.\"", [], ""],
+["39", "1-7", "彼には姉妹が2人いる。2人とも料理が得意だ。", "He has two sisters. Both of them are good at cooking.", [], ""],
+["39", "1-8", "11人の選手のうち3人はブラジル出身で、残りは日本人だ。", "Three of the eleven players are from Brazil, and the others are Japanese.", [], ""],
+["39", "1-9", "その学校の生徒1人ひとりがタブレットコンピューターを持っている。", "Each of the students in the school has a tablet computer.", [], ""],
+["39", "1-10", "「月曜日か火曜日にあなたにお会いしたいのですが」「どちらの日でも結構ですよ」", "\"I'd like to meet you on Monday or Tuesday.\" \"Either day will do.\"", [], ""],
+["39", "1-11", "彼らにはプリンターが2台あったが、そのどちらも壊れていた。", "They had two printers, but neither of them was working.", [], ""],
+["39", "2-1", "来月パリに行く予定です。このことを楽しみにしています。", "I'm going to Paris next month. I'm looking forward to this.", [], ""],
+["39", "2-2", "今年の収穫は、昨年の収穫に比べて豊作だった。", "We had a rich harvest this year compared to that of last year.", [], ""],
+["39", "2-3", "その計画に反対の人たちは会議に出席しなかった。", "Those who are against the plan weren't present at the conference.", [], ""],
+["39", "2-4", "あなたの料理はあのお店の料理と同じくらいおいしい。", "Your dishes are as delicious as those of that restaurant.", [], ""],
+["39", "3-1", "スミスさんの息子は2人とも医学を学ぶために留学した。", "Both of Mr. Smith's sons went abroad to study medicine.", [], ""],
+["39", "3-2", "私は腕時計を2つ持っているが、どちらも時間が合っていない。", "I have two watches, but neither keeps good time.", [], ""],
+["39", "3-3", "オーストラリアの人口は日本の人口よりも少ない。", "The population of Australia is smaller than that of Japan.", [], ""],
+["39", "3-4", "通りに子どもは1人もいなかった。", "There were not any children on the street.", [], ""],
+["39", "P1", "あのロックバンドのメンバー全員が私のクラスメートです。", "All (of) the members [All members] of that rock band are my classmates.", ["Every member of that rock band is my classmate."], "rock band"],
+["39", "P2", "1人が男の子であとは女の子です。", "One is a boy and the others are girls.", [], "one"],
+["39", "P3", "それぞれのメンバーが楽器を弾き、歌います。", "Each member [Each of the members] plays an instrument and sings.", [], "instrument"],
+["39", "P4", "黄色いスカートをはいているあの女の子は私の親友です。", "That girl wearing a yellow skirt is my best friend.", [], ""],
+["40", "1-1", "森林破壊を止めるために、われわれ人間には何ができるだろうか。", "What can we do to stop the destruction of forests?", [], ""],
+["40", "1-2", "事件は深夜ごろ、ここで起きたと言われている。", "They say the accident occurred here at around midnight.", [], ""],
+["40", "1-3", "きちんとした身分証なしで建物内に入ることはできません。", "You can't enter the building without proper identification.", [], ""],
+["40", "1-4", "あなたのこの本を返しにここに来たのです。", "I came here to return this book of yours.", [], ""],
+["40", "1-5", "私自身、それが可能だという確信がありませんでした。", "I myself was not sure it would be possible.", [], ""],
+["40", "1-6", "そのテーブルを運ぶときにけがをしないように気をつけて。", "Be careful you don't hurt yourself when you carry the table.", [], ""],
+["40", "2-1", "昨日は母の誕生日でした。", "It was my mother's birthday yesterday.", [], "曜日・日付を表す it"],
+["40", "2-2", "昨夜はかなりひどく雨が降った。", "It rained so hard last night.", [], "天候を表す it"],
+["40", "2-3", "ここからその店まで500メートルくらいです。", "It's about 500 meters from here to the store.", [], "距離を表す it"],
+["40", "2-4", "私の腕時計はどこにあるんだろう？さっき置き忘れたんだけど。", "Where's my watch? I left it a minute ago.", [], "前の名詞を受ける it"],
+["40", "2-5", "気楽にいけば、うまくいくよ。", "Take it easy and you'll be fine.", [], "状況を表す it"],
+["40", "3-1", "私は英語で話をわかってもらおうとした。", "I tried to make myself understood in English.", [], ""],
+["40", "3-2", "その少年が問題をあんなに速く解いたのは驚きだ。", "It is surprising how quickly the boy solved the problem.", [], ""],
+["40", "3-3", "贈り物はみんなすてきだけど、お父さんからのものが一番気に入っています。", "All my presents are good, but I like the one from my dad the best.", [], ""],
+["40", "3-4", "このダムの建設にはおよそ10年かかった。", "It took about ten years to build this dam.", [], ""],
+["40", "P1", "みなさんに自己紹介したいと思います。", "I'd like to introduce myself to you.", [], ""],
+["40", "P2", "英語で自分を理解してもらうのは大変ですが、やってみます。", "It is tough [hard / difficult] to make myself understood in English, but I [I'll] try.", [], ""],
+["40", "P3", "昨日は、新幹線で博多から東京に到着するまで5時間かかりました。", "It took (me) five hours to get to [reach / arrive at] Tokyo from Hakata by Shinkansen yesterday.", [], ""],
+["40", "P4", "今日は、こちらがあまりに寒くて驚きです。", "It is surprising how cold it is [that it is so cold] here today.", ["I'm surprised (at [by]) how cold it is [that it is so cold] here today."], ""],
+["40", "P5", "福岡からコートを持ってこなかったので、こちらで新しいのを買わなければなりませんでした。", "I didn't bring my coat from Fukuoka, so I had to buy a new one here.", [], ""],
+["41", "1-1", "これが今日の新聞の主な話題だ。", "This is the main story in today's newspaper.", [], ""],
+["41", "1-2", "そのカエルはまだバケツの中で生きていた。", "The frog was still alive in the bucket.", [], ""],
+["41", "1-3", "ブレーキが何か具合が悪いの？", "Is there anything wrong with the brakes?", [], ""],
+["41", "1-4", "その本は亡くなったその総理大臣によって書かれた。", "The book was written by the late Prime Minister.", [], ""],
+["41", "1-5", "晴れた日が少なかったせいで、今年は実りが遅い。", "Because of the lack of sunny days, the crops are late this year.", [], ""],
+["41", "1-6", "彼女はきっとその宝石を買うだろう。", "She is certain to buy the jewelry.", [], ""],
+["41", "1-7", "その祭りは東北のある町で行われる。", "That festival takes place in a certain town in Tohoku.", [], ""],
+["41", "1-8", "現在の政府について、あなたはどう思いますか。", "What do you think of the present government?", [], ""],
+["41", "1-9", "彼は息子の誕生に立ち会った。", "He was present at the birth of his son.", [], ""],
+["41", "1-10", "この川はそこでは川幅がおよそ200メートルある。", "This river is about 200 meters wide there.", [], ""],
+["41", "1-11", "私たちにはこの調査を実施するのにふさわしい人が必要だ。", "We need someone suitable to carry out this research.", [], ""],
+["41", "1-12", "子どもを車に1人にしておくべきではない。", "You should not leave your child alone in the car.", [], ""],
+["41", "1-13", "いつも部屋をきれいにしておくことは私には容易ではない。", "Always keeping my room clean is not easy for me.", [], ""],
+["41", "2-1", "あなたはさびしく感じているかもしれないが、1人ではない。", "You may be feeling lonely but you are not alone.", [], ""],
+["41", "2-2", "水曜日は、あなたのご都合がいいでしょうか。", "Will Wednesday be convenient for you?", [], ""],
+["41", "2-3", "彼はパーティーで旧友に会ってうれしかった。", "He was glad to meet his old friends at the party.", [], ""],
+["41", "2-4", "あなたが会議に出席するのは可能ですか。", "Is it possible for you to attend the meeting?", [], ""],
+["41", "2-5", "あなたはここに留まらなければなりません。", "It is necessary for you to stay here.", [], ""],
+["41", "2-6", "私の母はその知らせを聞いて残念に思った。", "My mother was sorry to hear the news.", [], ""],
+["41", "3-1", "私はたいてい何も入れないでコーヒーを飲む。", "I usually drink coffee black.", [], ""],
+["41", "3-2", "私には20歳の兄がいる。", "I have a 20-year-old brother.", [], ""],
+["41", "3-3", "彼女はそのホテルで利用できる最高の部屋に滞在した。", "She stayed in the best room available in the hotel.", [], ""],
+["41", "3-4", "おばあちゃんはメガネなしでは小さい字を読めない。", "Grandma isn't able to read small letters without glasses.", [], ""],
+["41", "3-5", "彼は娘の将来が心配で夜中まで眠れずに横になっていた。", "He lay awake half the night worrying about his daughter's future.", [], ""],
+["41", "P1", "富士山は私たちにとって単なる山ではない。", "Mt. Fuji [Mount Fuji / Fujisan] is not a mere mountain for us.", [], "mere"],
+["41", "P2", "その山は高さ3,776メートルの火山だ。", "The mountain is a volcano that [which] is 3,776 meters high.", ["The mountain is a volcano of 3,776 meters in height.", "The mountain is a 3,776-meter-high volcano."], "a volcano"],
+["41", "P3", "夏のある特定の期間、山頂に多くの登山者を見つけるだろう。", "You'll find [see] a lot of [(so) many] climbers on the mountaintop on [during] certain days [during certain periods / during a certain period] in summer.", [], "the mountaintop"],
+["41", "P4", "その山に登るときは、夏でも暖かい衣類を持っていくことが不可欠だ。", "When you climb (up) the mountain [go up the mountain], it is essential to bring [that you (should) bring] warm clothing even in summer.", [], "clothing"],
+["41", "P5", "何か温かい飲み物を持っていくほうがよい。", "You had better [You should] bring something hot to drink.", [], ""],
+["42", "1-1", "子どもたちは幸せそうに幼稚園で遊んでいた。", "The children were playing happily in the kindergarten.", [], ""],
+["42", "1-2", "私の父は日曜日はたいてい家にいる。", "My father is usually at home on Sunday.", [], ""],
+["42", "1-3", "あのおばあさんは朝この通りでよく見かけます。", "We often see that old woman on this street in the morning.", [], ""],
+["42", "1-4", "幸運にも、インフルエンザは軽症だとわかった。", "Fortunately [Luckily], the flu turned out to be mild.", [], ""],
+["42", "1-5", "オリンピックは4年に1度開かれる。", "The Olympic Games are held every four years.", [], ""],
+["42", "1-6", "私の両親は最近めったにテレビを見ない。", "My parents hardly ever watch TV these days.", [], ""],
+["42", "2-1", "私は昨日、彼らが図書館で大声で話しているのを見た。", "I saw them talking loudly in the library yesterday.", [], ""],
+["42", "2-2", "私たちはそこにテントを設置したほうがいい。", "We had better set up the tent there.", [], ""],
+["42", "2-3", "私は傘を持っていくのを忘れるところだった。", "I almost forgot to bring my umbrella.", [], ""],
+["42", "2-4", "当然のことだが、私たちは国の代表チームに勝ってほしい。", "Naturally, we want our national team to win.", [], ""],
+["42", "2-5", "この小説は彼のほかの小説とはまったく違う。", "This novel is completely different from his other ones.", [], ""],
+["42", "2-6", "私の姉[妹]は大阪の大学で経済学を学んでいる。", "My sister is studying economics at a university in Osaka.", [], ""],
+["42", "2-7", "私の不注意な言葉で彼女はとても悲しく感じた。", "My careless words made her feel so sad.", [], ""],
+["42", "2-8", "あなたは彼の新作映画をおそらく気に入るだろう。", "You will probably like his new movie.", [], ""],
+["42", "2-9", "私の母は週2回プールに泳ぎに行く。", "My mother goes swimming in the pool twice a week.", [], ""],
+["42", "2-10", "彼女は一緒に働いている同僚をほとんど知らない。", "She hardly knows the people she is working with.", [], ""],
+["42", "2-11", "不運なことに、悪天候で私たちの飛行機はキャンセルになった。", "Unfortunately, our flight was canceled due to bad weather.", [], ""],
+["42", "P1", "私の両親は2人とも週に5日働いている。", "Both (of) my parents [My parents both] work five days a [per] week.", [], ""],
+["42", "P2", "母はたいてい朝の8時に家を出る。", "My mother usually leaves home at eight in the morning.", [], ""],
+["42", "P3", "彼女[母]は新宿の会社で働いている。", "She [My mother] works at [for] a company in Shinjuku.", [], ""],
+["42", "P4", "父は先週、北海道に出張に行った。", "My father went on [made / took] a business trip to Hokkaido last week.", ["My father went to Hokkaido on business last week."], ""],
+["42", "P5", "彼はめったに夜8時前に帰宅しない。", "He rarely [seldom / hardly ever] returns [comes / gets] home before eight at night.", [], ""],
+["43", "1-1", "ジョンは東京のホテルに滞在するでしょう。", "John will stay at a hotel in Tokyo.", [], ""],
+["43", "1-2", "壁に鳩時計がかかっている。", "There is a cuckoo clock on the wall.", [], ""],
+["43", "1-3", "私たちは今日は9時に仕事を始めます。", "We will start working at nine today.", [], ""],
+["43", "1-4", "私は11月12日の朝に生まれました。", "I was born on the morning of November 12.", [], ""],
+["43", "1-5", "この電車は静岡駅に止まりますか。", "Does this train stop at Shizuoka Station?", [], ""],
+["43", "1-6", "元日には雪がたくさん降った。", "It snowed a lot on New Year's Day.", [], ""],
+["43", "1-7", "私の父は毎日、自転車で通勤している。", "My father goes to his office by bike every day.", [], ""],
+["43", "1-8", "月は地球の周りを回っている。", "The moon goes around the earth.", [], ""],
+["43", "2-1", "あなたは週末までにこの仕事を終えなければならない。", "You must finish this work by the weekend.", [], ""],
+["43", "2-2", "銀行は通常3時まで開いている。", "The banks are usually open until three.", [], ""],
+["43", "2-3", "名古屋は大阪と東京の間にある。", "Nagoya is between Osaka and Tokyo.", [], ""],
+["43", "2-4", "その決定は女性の間に多くの怒りを引き起こしている。", "The decision is causing a lot of anger among women.", [], ""],
+["43", "2-5", "気温は10度で、雪が解けている。", "The temperature is ten degrees above zero and the snow is melting.", [], ""],
+["43", "2-6", "この区域では地下鉄は地下20メートルを走っている。", "The subway runs twenty meters below ground in this area.", [], ""],
+["43", "2-7", "川の向こう側に大きな森があった。", "There was a big forest beyond the river.", [], ""],
+["43", "2-8", "彼は川沿いを歩いて、ついにその源流を見つけた。", "He walked along the river and found its source at last.", [], ""],
+["43", "3-1", "昼食の前か3時以降に、折り返し電話してください。", "Please call back before lunch or after three o'clock.", [], ""],
+["43", "3-2", "その農家は農地の周りに柵を立てた。", "The farmer built a fence around his farmland.", [], ""],
+["43", "3-3", "それは何についての話なの？", "What's the story about?", [], ""],
+["43", "3-4", "ここでお待ちください。ホワイトさんはすぐに戻ってきます。", "Please wait here. Mr. White will be back in a few minutes.", [], ""],
+["43", "3-5", "その道は砂漠を一直線に横切っている。", "The road runs straight across the desert.", [], ""],
+["43", "3-6", "私はとうとう彼の書類の間にその手紙を見つけた。", "I finally found the letter among his papers.", [], ""],
+["43", "3-7", "私の事務所はその建物の3階にある。", "My office is on the third floor of the building.", [], ""],
+["43", "3-8", "空港では雨が降っていたが、雲の上は日が照っていた。", "It was raining at the airport, but it was sunny above the clouds.", [], ""],
+["43", "P1", "私は8月1日の午前中に日本を発ちます。", "I'll leave [I'm leaving / I'm going to leave] Japan on the morning of August 1.", [], ""],
+["43", "P2", "私はその月の終わりまでオーストラリアに滞在します。", "I'll [I'm going to] stay in Australia until [till] the end of the month.", [], ""],
+["43", "P3", "日本とオーストラリアの間には交換留学制度があります。", "There is [We have] a student exchange program between Japan and Australia.", [], "a student exchange program"],
+["43", "P4", "私は出発前にやるべきことがたくさんあります。", "I have many [a lot of] things to do before my departure [before leaving / before I leave / before I go].", [], ""],
+["44", "1-1", "あなたはその新規事業に賛成ですか、それとも反対ですか。", "Are you for or against the new project?", [], ""],
+["44", "1-2", "私はパリ滞在中にその美術館を何度か訪れた。", "I visited the museum several times during my stay in Paris.", [], ""],
+["44", "1-3", "私は彼は有能な人だと思う。", "I think he is a man of ability.", [], ""],
+["44", "1-4", "指でレンズを触ってはいけない。", "Don't touch the lenses with your fingers.", [], ""],
+["44", "1-5", "私の祖父母は私の家から遠くないところに住んでいる。", "My grandparents live not far from my house.", [], ""],
+["44", "1-6", "子どもたちはいっせいにプールに飛び込んだ。", "The children dived into [in] the pool at the same time.", [], ""],
+["44", "2-1", "盛岡行きの最終電車は2、3分前に出発した。", "The last train for Morioka left a few minutes ago.", [], ""],
+["44", "2-2", "一目で、そのお寺は木造だとわかるだろう。", "You'll see at a glance that the temple is made of wood.", [], ""],
+["44", "2-3", "ご両親に会われたらよろしくお伝えください。", "Give my best wishes to your parents when you see them.", [], ""],
+["44", "2-4", "私は7月20日から休暇に入ります。", "I will be on vacation from July 20.", [], ""],
+["44", "2-5", "その川の上に橋が建造された。", "They built a bridge over the river.", [], ""],
+["44", "2-6", "インターネットの発達で世界はますます狭くなっている。", "The development of the Internet is making the world smaller and smaller.", [], ""],
+["44", "2-7", "私は近隣の人たちと仲よくなりたい。", "I'd like to make friends with people in this neighborhood.", [], ""],
+["44", "2-8", "このビーチは泳ぐのには適していない。", "This beach is not good for swimming.", [], ""],
+["44", "2-9", "雪が6時間降り続けている。", "It has been snowing for six hours.", [], ""],
+["44", "2-10", "彼女はまさに会社に出かけようとしていたときに電話が鳴った。", "She was just leaving for her office when the phone rang.", [], ""],
+["44", "3-1a", "彼はほかの子どもたちと遊んでいる。", "He is playing with the other children.", [], ""],
+["44", "3-1b", "あなたはそれをナイフで切ったほうがよい。", "You had better cut it with a knife.", [], ""],
+["44", "3-2a", "私のネコはテーブルの下にいるのが好きだ。", "My cat likes to be under the table.", [], ""],
+["44", "3-2b", "私たちは船でその橋の下を通った。", "We sailed under the bridge.", [], ""],
+["44", "3-3a", "私たちはドア越しに彼の声を聞いた。", "We heard his voice through the door.", [], ""],
+["44", "3-3b", "ここの天気は1年を通して雨が多い。", "The weather here is rainy all through the year.", [], ""],
+["44", "3-4a", "私の4歳になる娘は100まで数えられる。", "My 4-year-old daughter can count to 100.", [], ""],
+["44", "3-4b", "彼らはマドリードの北にある町に住んでいた。", "They lived in a town to the north of Madrid.", [], ""],
+["44", "P1", "私の友だちの何人かが、私を見送るために空港に来てくれた。", "Some of my friends [Some friends of mine] came to the airport to see me off.", [], "see ... off"],
+["44", "P2", "飛行機の窓越しに彼女たちが見えた。", "I saw them through the window of the plane [airplane].", [], ""],
+["44", "P3", "彼女たちは私に手を振っていた。", "They were waving their hands to [at] me.", [], "wave"],
+["44", "P4", "私は1か月間英語を一生懸命勉強すると心に誓った。", "I promised myself (that) I would study English hard for a [one] month.", [], "promise oneself"],
+["44", "P5", "私の飛行機はオーストラリアに向けて出発した。", "My plane left for Australia.", [], ""],
+["45", "1-1", "紅茶はホットにしますか、それともアイスにしますか。", "How would you like your tea, hot or iced?", [], ""],
+["45", "1-2", "パーティーが中止になったので、私たちは金曜日の夜は何もすることがなかった。", "The party was canceled, so [and] we had nothing to do on Friday night.", [], ""],
+["45", "1-3", "私は彼女をジムに紹介したが、彼らは以前会ったことがあった。", "I introduced her to Jim, but they had met each other before.", [], ""],
+["45", "1-4", "彼はコーヒーを1杯飲むと、カフェを出ていった。", "He drank a cup of coffee, and went out of the cafe.", [], ""],
+["45", "1-5", "あなたはここにいてもいいし、私たちと一緒に来てもいいです。", "You can stay here, or you can come with us.", [], ""],
+["45", "2-1", "昨夜遅くまで起きていたので、午前中ずっと眠い。", "Because I stayed up late last night, I have been sleepy all morning.", [], ""],
+["45", "2-2", "リナが外出中に顧客から電話があった。", "A client called Rina while she was out of the office.", [], ""],
+["45", "2-3", "ジムの両親は背が低い一方で、彼は背がとても高い。", "While his parents are short, Jim is very tall.", [], ""],
+["45", "2-4", "フクロウは日が昇る前に暗闇の中で餌を食べる。", "Owls feed themselves in the dark before the sun rises.", [], ""],
+["45", "2-5", "彼は右膝を負傷したので、レースで走ることができなかった。", "Since he got hurt in the right knee, he could not run in the race.", [], ""],
+["45", "2-6", "その仕事はきつくて時間もかかったが、私は楽しんだ。", "I enjoyed the work though it was hard and took a lot of time.", [], ""],
+["45", "2-7", "したいかどうかにかかわらず、あなたは5時に起きなければならない。", "You have to get up at five whether you want to or not.", [], ""],
+["45", "2-8", "私の間違いでなければ、あれは君が失くした自転車にちがいない。", "That must be your lost bike unless I'm wrong.", [], ""],
+["45", "3-1", "私の知る限り、彼女はあまりスポーツが好きではない。", "She doesn't like sports very much as far as I know.", [], ""],
+["45", "3-2", "私が生きている限り、あなたのご親切は決して忘れません。", "I'll never forget your kindness as long as I live.", [], ""],
+["45", "3-3", "学校が終わったらすぐに、帰宅しなさい。", "Come home as soon as school is over.", [], ""],
+["45", "3-4", "雨が降るといけないから、傘を持っていきなさい。", "Take your umbrella, in case it rains.", [], ""],
+["45", "3-5", "いったん何かをし始めたら、決してあきらめてはいけません。", "Once you have started doing something, never give up.", [], ""],
+["45", "3-6", "だいじょうぶだとわからない限り、祖母を1人にしておくことはできない。", "I can't leave my grandmother alone unless I know she's all right.", [], ""],
+["45", "3-7", "その少年は大きくなるにつれて、虫の観察に興味を持つようになった。", "As the boy grew older, he became interested in observing insects.", [], ""],
+["45", "3-8", "たとえ雨が降っても、音楽祭は行われます。", "Even if it rains, the music festival will take place.", [], ""],
+["45", "3-9", "レールの建設工事の間は、列車の運行は休止されています。", "The train is out of service while the rail construction is going on.", [], ""],
+["45", "3-10", "ケイがオーストラリアから戻ってきて以来、私はずっと彼に会っていない。", "I haven't seen Kei since he returned from Australia.", [], ""],
+["45", "P1", "僕は君が病気だって聞いたからここに来たんだ。", "I came here because [since / as] I heard (that) you were sick [ill].", ["As [Since / Because] I heard (that) you were sick, I came here.", "I heard (that) you were sick, so I came here."], ""],
+["45", "P2", "申し訳ないけど明日あなたとスキーに行けるかわからない。", "I'm sorry (but) I don't know [I'm not sure] if [whether] I can go skiing with you tomorrow.", [], ""],
+["45", "P3", "たっぷり寝て。そうすればすぐによくなるよ。", "Get [Have] enough [a lot of] sleep, and you'll get better soon.", ["Sleep well [a lot / enough], and you'll get better soon."], ""],
+["45", "P4", "君が行かない限り、僕はスキーに行かないよ。", "I won't go skiing unless you go [if you don't go].", [], ""],
+];
+const LS = 'wabun_nijikosa_v1';
+const TOPICS = {
+  '33': '否定', '34': '否定・準否定', '35': '疑問文・付加疑問',
+  '36': '強調・倒置・同意', '37': '話法', '38': '名詞・数量',
+  '39': '代名詞・指示語・数量表現', '40': '代名詞 it・再帰代名詞',
+  '41': '形容詞', '42': '副詞', '43': '前置詞①', '44': '前置詞②', '45': '接続詞'
+};
+const ALL_EX = Object.keys(TOPICS);
+const LV_NAMES = ['未学習', '要復習', '学習中', '定着', '暗記済み'];
+const MIN = 60e3, DAY = 864e5;
+const INT = [0, 10 * MIN, DAY, 3 * DAY, 7 * DAY, 21 * DAY];
+
+const CARDS = RAW.map(r => ({
+  id: r[0] + '_' + r[1], ex: r[0], no: r[1], ja: r[2], en: r[3], alts: r[4] || [], hint: r[5] || ''
+}));
+const BY_ID = {}; CARDS.forEach(c => BY_ID[c.id] = c);
+
+/* ---------- state ---------- */
+function defaults() { return { v: 1, cards: {}, settings: { size: 20, newMax: 8, exs: ALL_EX.slice() }, log: [] }; }
+function load() {
+  try {
+    const raw = localStorage.getItem(LS);
+    if (raw) {
+      const o = JSON.parse(raw), d = defaults();
+      return { v: 1, cards: o.cards || {}, settings: Object.assign(d.settings, o.settings || {}), log: o.log || [] };
+    }
+  } catch (e) {}
+  return defaults();
+}
+let remote = null, sync = 'off', saveT = null;
+function save() {
+  try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
+  if (remote) { clearTimeout(saveT); saveT = setTimeout(pushRemote, 700); }
+}
+function payload() { return { cards: S.cards, settings: S.settings, log: S.log.slice(-500), savedAt: Date.now() }; }
+async function pushRemote() {
+  if (!remote) return;
+  try { await remote.set(payload()); sync = 'on'; } catch (e) { sync = 'err'; }
+  if (view === 'settings' || view === 'records') render();
+}
+function mergeRemote(r) {
+  if (!r || typeof r.cards !== 'object') return;
+  try { r = JSON.parse(JSON.stringify(r)); } catch (e) { return; }
+  Object.keys(r.cards).forEach(id => {
+    const a = S.cards[id], b = r.cards[id];
+    if (!a || (b && (b.last || 0) > (a.last || 0))) S.cards[id] = b;
+  });
+  if (r.settings) S.settings = Object.assign(S.settings, r.settings);
+  if (Array.isArray(r.log) && r.log.length > S.log.length) S.log = r.log;
+}
+async function initDb() {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const user = await window.claude.use('user'), db = await window.claude.use('db');
+    if (!user || !db) return;
+    const uid = await user.id();
+    if (!uid) return;
+    const ref = db.doc('data/users/' + uid + '/progress');
+    const snap = await ref.get();
+    if (snap.exists) mergeRemote(snap.data());
+    remote = ref; sync = 'on';
+    save(); await pushRemote();
+    if (view !== 'study') render();
+  } catch (e) { sync = 'err'; }
+}
+let S = load();
+let view = 'home', sess = null, toastMsg = '', confirmReset = false;
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const stOf = c => S.cards[c.id];
+function lvOf(c) {
+  const s = stOf(c);
+  if (!s || !s.seen) return 0;
+  if (s.box <= 0) return 1;
+  if (s.box <= 2) return 2;
+  if (s.box <= 4) return 3;
+  return 4;
+}
+const poolCards = () => CARDS.filter(c => S.settings.exs.includes(c.ex));
+const noLabel = c => c.no.startsWith('P') ? 'Put it into English ' + c.no.slice(1) : '大問' + c.no.replace(/^(\d)-(\d+)(.*)$/, '$1 (<b>$2</b>$3)');
+const noText = c => c.no.startsWith('P') ? 'Put it into English ' + c.no.slice(1) : '大問' + c.no;
+
+/* ---------- answer checking ---------- */
+function toks(s) {
+  s = String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"');
+  s = s.replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b/g, 'cannot')
+    .replace(/\b(\w+)n't\b/g, '$1 not')
+    .replace(/\b(it|that|there|he|she|what|who)'s\b/g, '$1 is')
+    .replace(/\bi'm\b/g, 'i am').replace(/\b(i|we|you|they)'ve\b/g, '$1 have');
+  s = s.replace(/'/g, '').replace(/-/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\bcan not\b/g, 'cannot');
+  return s.split(/\s+/).filter(Boolean);
+}
+function lcsMark(a, b) {
+  const n = a.length, m = b.length;
+  const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const ma = new Array(n).fill(false), mb = new Array(m).fill(false);
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (a[i] === b[j]) { ma[i] = mb[j] = true; i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+  }
+  return { ma, mb, len: dp[0][0] };
+}
+function judge(c, input) {
+  const u = toks(input);
+  if (!u.length) return null;
+  const cands = [c.en].concat(c.alts);
+  let best = null;
+  for (const cand of cands) {
+    const t = toks(cand);
+    const r = lcsMark(u, t);
+    const exact = u.length === t.length && r.len === t.length;
+    const score = r.len / Math.max(u.length, t.length);
+    if (!best || exact || score > best.score) best = { exact, score, t, r };
+    if (exact) break;
+  }
+  return { u, best };
+}
+
+/* ---------- scheduling ---------- */
+function recordAnswer(c, ok, input) {
+  const now = Date.now();
+  let s = S.cards[c.id];
+  if (!s) s = S.cards[c.id] = { box: 0, seen: 0, right: 0, wrong: 0, streak: 0, last: 0, due: 0, wa: [] };
+  const first = !s.seen;
+  s.seen++; s.last = now;
+  if (ok) {
+    s.right++; s.streak++;
+    s.box = first ? 2 : Math.min(5, s.box + 1);
+    s.due = now + INT[s.box];
+  } else {
+    s.wrong++; s.streak = 0;
+    s.box = s.box >= 3 ? 1 : 0;
+    s.due = now;
+    const t = (input || '').trim();
+    if (t) { s.wa = (s.wa || []).filter(x => x !== t); s.wa.push(t); if (s.wa.length > 3) s.wa.shift(); }
+  }
+  S.log.push({ t: now, id: c.id, ok: ok ? 1 : 0 });
+  if (S.log.length > 2000) S.log = S.log.slice(-2000);
+}
+
+function buckets(pool) {
+  const now = Date.now();
+  const seen = pool.filter(c => stOf(c) && stOf(c).seen);
+  const weak = seen.filter(c => stOf(c).wrong > 0 && stOf(c).box <= 1)
+    .sort((a, b) => stOf(a).box - stOf(b).box || stOf(b).wrong - stOf(a).wrong || stOf(a).last - stOf(b).last);
+  const weakSet = new Set(weak.map(c => c.id));
+  const due = seen.filter(c => !weakSet.has(c.id) && stOf(c).due <= now)
+    .sort((a, b) => stOf(a).due - stOf(b).due);
+  const dueSet = new Set(due.map(c => c.id));
+  const fresh = pool.filter(c => !stOf(c) || !stOf(c).seen);
+  const rest = seen.filter(c => !weakSet.has(c.id) && !dueSet.has(c.id))
+    .sort((a, b) => stOf(a).box - stOf(b).box || stOf(a).last - stOf(b).last);
+  return { weak, due, fresh, rest };
+}
+
+function build(mode) {
+  const pool = poolCards();
+  const b = buckets(pool);
+  const size = S.settings.size, newMax = S.settings.newMax;
+  const tag = (list, reason) => list.map(c => ({ id: c.id, reason }));
+  if (mode === 'order') return tag(pool, '教科書順');
+  if (mode === 'new') return tag(b.fresh.slice(0, size), '初出題');
+  if (mode === 'weak') {
+    const w = pool.filter(c => stOf(c) && stOf(c).seen && stOf(c).wrong > 0 && stOf(c).box <= 3)
+      .sort((a, c2) => stOf(a).box - stOf(c2).box || stOf(c2).wrong - stOf(a).wrong);
+    return tag(shuffle(w).slice(0, size), '苦手');
+  }
+  // おまかせ
+  const reserve = b.fresh.length ? Math.min(3, newMax, size) : 0;
+  let rev = tag(shuffle(b.weak), '苦手').concat(tag(shuffle(b.due), '復習の時期'));
+  rev = rev.slice(0, Math.max(0, size - reserve));
+  let room = size - rev.length;
+  const newCount = Math.min(b.fresh.length, rev.length ? newMax : room, room);
+  const news = tag(b.fresh.slice(0, newCount), '初出題');
+  room -= newCount;
+  let filler = [];
+  if (room > 0) filler = tag(b.rest.slice(0, room), '仕上げの確認');
+  rev = rev.concat(filler);
+  // 新規カードを復習の間にはさむ(3問ごとに1問)
+  const out = []; let ni = 0;
+  rev.forEach((x, i) => { out.push(x); if ((i + 1) % 3 === 0 && ni < news.length) out.push(news[ni++]); });
+  while (ni < news.length) out.push(news[ni++]);
+  return out;
+}
+
+function plan() {
+  const b = buckets(poolCards());
+  const size = S.settings.size, newMax = S.settings.newMax;
+  const reserve = b.fresh.length ? Math.min(3, newMax, size) : 0;
+  const nw = Math.min(b.weak.length, size - reserve);
+  const nd = Math.min(b.due.length, size - reserve - nw);
+  const nn = Math.min(b.fresh.length, (nw + nd) ? newMax : size - nw - nd, size - nw - nd);
+  const nr = Math.min(b.rest.length, size - nw - nd - nn);
+  return { weak: nw, due: nd, fresh: nn, rest: nr, total: nw + nd + nn + nr, b };
+}
+
+/* ---------- session ---------- */
+function startSession(mode) {
+  const q = build(mode);
+  if (!q.length) { toast('この条件で出題できる問題がありません。範囲や出題モードを変えてください。'); return; }
+  sess = { mode, queue: q, idx: 0, revealed: false, input: '', ok: 0, ng: 0, missed: [], undos: [] };
+  view = 'study'; render(); window.scrollTo(0, 0);
+}
+function reveal() { if (!sess || sess.revealed) return; sess.revealed = true; render(); }
+let errMsg = '';
+function mark(ok) {
+  if (!sess || !sess.revealed) return;
+  try { markInner(ok); }
+  catch (err) {
+    errMsg = String(err && err.message || err);
+    try {
+      sess.idx++; sess.revealed = false; sess.input = '';
+      if (sess.idx >= sess.queue.length) view = 'done';
+      render(); window.scrollTo(0, 0);
+    } catch (e2) {}
+  }
+}
+function markInner(ok) {
+  if (!Array.isArray(S.log)) S.log = [];
+  if (!S.cards || typeof S.cards !== 'object') S.cards = {};
+  const q = sess.queue[sess.idx], c = BY_ID[q.id];
+  const u = { id: c.id, prev: S.cards[c.id] ? JSON.stringify(S.cards[c.id]) : null, logLen: S.log.length, idx: sess.idx, input: sess.input, ok, pos: -1, wasMissed: sess.missed.includes(c.id) };
+  recordAnswer(c, ok, sess.input);
+  if (ok) sess.ok++; else {
+    sess.ng++;
+    if (!sess.missed.includes(c.id)) sess.missed.push(c.id);
+    u.pos = Math.min(sess.queue.length, sess.idx + 4);
+    sess.queue.splice(u.pos, 0, { id: c.id, reason: '再確認' });
+  }
+  sess.undos.push(u);
+  sess.idx++; sess.revealed = false; sess.input = '';
+  save();
+  if (sess.idx >= sess.queue.length) view = 'done';
+  render(); window.scrollTo(0, 0);
+}
+function undo() {
+  if (!sess || !sess.undos || !sess.undos.length) return;
+  const u = sess.undos.pop();
+  if (u.prev) S.cards[u.id] = JSON.parse(u.prev); else delete S.cards[u.id];
+  S.log.length = u.logLen;
+  if (u.ok) sess.ok--; else {
+    sess.ng--;
+    sess.queue.splice(u.pos, 1);
+    if (!u.wasMissed) sess.missed = sess.missed.filter(x => x !== u.id);
+  }
+  sess.idx = u.idx; sess.revealed = true; sess.input = u.input; 
+  save(); view = 'study'; render(); window.scrollTo(0, 0);
+}
+
+/* ---------- views ---------- */
+function stats(pool) {
+  const cnt = [0, 0, 0, 0, 0]; let sum = 0;
+  pool.forEach(c => { cnt[lvOf(c)]++; const s = stOf(c); if (s && s.seen) sum += s.box / 5; });
+  return { cnt, pct: pool.length ? Math.round(sum / pool.length * 100) : 0 };
+}
+function segBar(cnt, total) {
+  return '<div class="seg" role="img" aria-label="' + LV_NAMES.map((n, i) => n + cnt[i]).join(' ') + '">' +
+    cnt.map((n, i) => n ? '<i class="lv' + i + '" style="flex:' + n + '"></i>' : '').join('') + '</div>';
+}
+function legend(cnt) {
+  return '<ul class="legend">' + LV_NAMES.map((n, i) => '<li><span class="dot lv' + i + '"></span>' + n + ' <b>' + cnt[i] + '</b></li>').join('') + '</ul>';
+}
+function tabs() {
+  const t = [['home', '出題'], ['records', '記録'], ['settings', '設定']];
+  return '<nav class="tabs" aria-label="メニュー">' + t.map(x => '<button data-act="tab" data-v="' + x[0] + '"' + (view === x[0] ? ' aria-current="page"' : '') + '>' + x[1] + '</button>').join('') + '</nav>';
+}
+function exChips() {
+  return '<div class="chips" role="group" aria-label="出題範囲">' +
+    '<button class="chip' + (S.settings.exs.length === ALL_EX.length ? ' on' : '') + '" data-act="exall">全部</button>' +
+    ALL_EX.map(e => '<button class="chip' + (S.settings.exs.includes(e) ? ' on' : '') + '" data-act="ex" data-v="' + e + '" title="' + esc(TOPICS[e]) + '">' + e + '</button>').join('') +
+    '</div>';
+}
+
+function homeView() {
+  const pool = poolCards(), st = stats(pool), p = plan();
+  const weakAll = pool.filter(c => stOf(c) && stOf(c).seen && stOf(c).wrong > 0 && stOf(c).box <= 3).length;
+  const fresh = p.b.fresh.length;
+  const parts = [];
+  if (p.weak) parts.push('苦手 <b>' + p.weak + '</b>');
+  if (p.due) parts.push('復習の時期 <b>' + p.due + '</b>');
+  if (p.fresh) parts.push('初出題 <b>' + p.fresh + '</b>');
+  if (p.rest) parts.push('仕上げ <b>' + p.rest + '</b>');
+  return tabs() + `
+  <section class="hero">
+    <div class="hero-main"><div class="big">${st.pct}<small>%</small></div><div class="hero-lab">暗記度<br><span>${pool.length}問中</span></div></div>
+    ${segBar(st.cnt, pool.length)}${legend(st.cnt)}
+  </section>
+  <section class="panel rec">
+    <h2>おまかせ出題</h2>
+    <p class="plan">${parts.length ? parts.join(' ・ ') : '出題できる問題がありません'}</p>
+    <p class="note">間違えた問題と復習の時期が来た問題を先に出し、新しい問題は少しずつ混ぜます。</p>
+    <div class="sizer"><label>1回の出題数</label><div class="row2"><div class="chips">${[10,20,30,50].map(n => '<button class="chip' + (S.settings.size === n ? ' on' : '') + '" data-act="size" data-v="' + n + '">' + n + '</button>').join('')}<button class="chip${S.settings.size >= pool.length ? ' on' : ''}" data-act="size" data-v="all">全部</button></div>
+    <div class="stepper"><button data-act="size" data-v="-5" aria-label="5問減らす">−</button><input id="szin" type="number" inputmode="numeric" min="1" max="${pool.length}" value="${Math.min(S.settings.size, pool.length)}" aria-label="出題数"><span>問</span><button data-act="size" data-v="+5" aria-label="5問増やす">＋</button></div></div></div>
+    <button class="primary" data-act="start" data-v="auto"${p.total ? '' : ' disabled'}>${p.total}問ではじめる</button>
+  </section>
+  <section class="modes">
+    <button data-act="start" data-v="weak"${weakAll ? '' : ' disabled'}><b>苦手だけ</b><span>${weakAll}問</span></button>
+    <button data-act="start" data-v="new"${fresh ? '' : ' disabled'}><b>未学習だけ</b><span>${fresh}問</span></button>
+    <button data-act="start" data-v="order"><b>教科書順</b><span>${pool.length}問</span></button>
+  </section>
+  <section class="panel">
+    <h2>出題範囲 <span class="sub">Exercise</span></h2>
+    ${exChips()}
+  </section>`;
+}
+
+function whyClass(r) { return { '苦手': 'weak', '再確認': 'weak', '復習の時期': 'due', '初出題': 'new' }[r] || 'etc'; }
+
+function diffHtml(c, input) {
+  const j = judge(c, input);
+  if (!j) return '';
+  const { u, best } = j;
+  if (best.exact) return '<p class="verdict ok">入力は正解の一つと一致しています。</p>';
+  const me = u.map((w, i) => best.r.ma[i] ? '<span>' + esc(w) + '</span>' : '<mark class="x">' + esc(w) + '</mark>').join(' ');
+  const miss = best.t.map((w, i) => best.r.mb[i] ? '' : '<mark class="m">' + esc(w) + '</mark>').filter(Boolean).join(' ');
+  return '<p class="verdict">入力は正解と一致しません。別の正しい書き方かもしれないので、最後は自分で判断してください。</p>' +
+    '<div class="diff"><div><label>あなたの入力(正解にない語に印)</label><p>' + me + '</p></div>' +
+    (miss ? '<div><label>入力に足りなかった語</label><p>' + miss + '</p></div>' : '') + '</div>';
+}
+
+function studyView() {
+  const q = sess.queue[sess.idx], c = BY_ID[q.id], s = stOf(c);
+  const total = sess.queue.length;
+  const lv = lvOf(c);
+  const pips = '<span class="pips" aria-label="暗記レベル ' + LV_NAMES[lv] + '">' + [1, 2, 3, 4, 5].map(i => '<i class="' + ((s && s.seen && s.box >= i) ? 'on' : '') + '"></i>').join('') + '</span>';
+  let h = `
+  <div class="top">
+    <button class="ghost" data-act="quit">やめる</button>${sess.undos.length ? '<button class="ghost" data-act="undo">← 前の問題</button>' : ''}
+    <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${sess.idx}"><i style="width:${Math.round(sess.idx / total * 100)}%"></i></div>
+    <span class="cnt">${sess.idx + 1}/${total}</span>
+  </div>
+  <section class="card">
+    <div class="meta">
+      <span class="tag ex">Ex.${c.ex}</span><span class="tag">${esc(TOPICS[c.ex])}</span>
+      <span class="tag why ${whyClass(q.reason)}">${esc(q.reason)}</span>${pips}
+    </div>
+    <p class="where">${noLabel(c)}</p>
+    <p class="ja" lang="ja">${esc(c.ja)}</p>
+    ${c.hint ? '<p class="hint">ヒント: ' + esc(c.hint) + '</p>' : ''}`;
+  if (!sess.revealed) {
+    h += '<button class="primary wide" data-act="reveal">答えを見る</button><p class="kbd">Space / Enter で答えを表示</p>';
+  } else {
+    h += `<div class="answer"><label>正解</label><p class="en" lang="en">${esc(c.en)}</p>`;
+    if (c.alts.length) h += '<details><summary>別解 ' + c.alts.length + '件</summary><ul>' + c.alts.map(a => '<li lang="en">' + esc(a) + '</li>').join('') + '</ul></details>';
+    h += '</div>';
+    h += `<div class="judge-btns"><button class="ng" data-act="ng"><b>まちがえた</b><span>1 / ←</span></button><button class="ok" data-act="ok"><b>あってた</b><span>2 / →</span></button></div>`;
+  }
+  h += '</section>';
+  if (sess.undos.length) h += '<button class="ghost undo" data-act="undo">← 前の問題に戻って判定をやり直す</button>';
+  return h;
+}
+
+function doneView() {
+  const t = sess.ok + sess.ng, acc = t ? Math.round(sess.ok / t * 100) : 0;
+  const pool = poolCards(), st = stats(pool);
+  let h = `<section class="panel done"><h2>おつかれさま</h2>
+    <div class="score"><div class="big">${acc}<small>%</small></div><p>${t}回の判定で あってた <b>${sess.ok}</b> ・ まちがえた <b>${sess.ng}</b></p></div>
+    <p class="note">現在の暗記度は <b>${st.pct}%</b> です。</p>`;
+  if (sess.missed.length) {
+    h += '<h3>今回まちがえた問題</h3><ul class="misslist">' + sess.missed.map(id => { const c = BY_ID[id]; return '<li><p class="ja" lang="ja">' + esc(c.ja) + '</p><p class="en" lang="en">' + esc(c.en) + '</p></li>'; }).join('') + '</ul>';
+  }
+  h += '<div class="row">' + (sess.undos.length ? '<button data-act="undo">← 最後の問題に戻る</button>' : '') + '<button class="primary" data-act="start" data-v="auto">もう一回おまかせ出題</button><button data-act="tab" data-v="home">ホームへ</button></div></section>';
+  return h;
+}
+
+function recordsView() {
+  const pool = poolCards(), st = stats(pool);
+  const allSt = stats(CARDS);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const todayLog = S.log.filter(l => l.t >= today.getTime());
+  const todayOk = todayLog.filter(l => l.ok).length;
+  const weak = CARDS.filter(c => stOf(c) && stOf(c).seen && stOf(c).wrong > 0 && stOf(c).box <= 3)
+    .sort((a, b) => stOf(a).box - stOf(b).box || stOf(b).wrong - stOf(a).wrong).slice(0, 30);
+  let h = tabs() + `
+  <section class="panel">
+    <h2>全体の暗記度</h2>
+    <div class="hero-main"><div class="big">${allSt.pct}<small>%</small></div><div class="hero-lab">${CARDS.length}問<br><span>今日 ${todayLog.length}回（あってた ${todayOk}）</span></div></div>
+    ${segBar(allSt.cnt)}${legend(allSt.cnt)}
+  </section>
+  <section class="panel"><h2>Exercise別</h2><div class="exlist">`;
+  ALL_EX.forEach(e => {
+    const list = CARDS.filter(c => c.ex === e), s2 = stats(list);
+    h += `<div class="exrow"><div class="exname"><b>Ex.${e}</b><span>${esc(TOPICS[e])}</span></div>${segBar(s2.cnt)}<div class="expct">${s2.pct}%<small>${list.length}問</small></div></div>`;
+  });
+  h += '</div></section>';
+  h += '<section class="panel"><h2>苦手な問題 <span class="sub">' + weak.length + '件</span></h2>';
+  if (!weak.length) h += '<p class="note">まだ苦手に入った問題はありません。</p>';
+  else {
+    h += '<ul class="misslist">' + weak.map(c => {
+      const s = stOf(c);
+      return '<li><div class="mhead"><span class="tag ex">Ex.' + c.ex + '</span><span class="tag">' + esc(noText(c)) + '</span><span class="tag why weak">まちがい ' + s.wrong + '回</span></div><p class="ja" lang="ja">' + esc(c.ja) + '</p><p class="en" lang="en">' + esc(c.en) + '</p>' +
+        (s.wa && s.wa.length ? '<p class="wa" lang="en">前回の入力: ' + esc(s.wa[s.wa.length - 1]) + '</p>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  return h + '</section>';
+}
+
+function syncNote() {
+  const t = { on: '記録はクラウドにも保存されています。別の端末でも引き継げます。', err: 'クラウド保存に失敗しました。この端末には保存されています。', off: 'クラウド保存は使えていません。記録はこのブラウザにだけ保存されます。' }[sync];
+  return '<p class="note sync ' + sync + '">' + t + '</p>';
+}
+function settingsView() {
+  const opt = (key, vals) => '<div class="chips">' + vals.map(v => '<button class="chip' + (S.settings[key] === v ? ' on' : '') + '" data-act="set" data-k="' + key + '" data-v="' + v + '">' + v + '</button>').join('') + '</div>';
+  const json = JSON.stringify({ cards: S.cards, settings: S.settings, log: S.log.slice(-500) });
+  return tabs() + syncNote() + `
+  <section class="panel"><h2>1回の出題数</h2>${opt('size', [10, 20, 30, 50])}
+    <h2 class="gap">1回に混ぜる新しい問題の上限</h2>${opt('newMax', [3, 5, 8, 12])}</section>
+  <section class="panel"><h2>出題範囲</h2>${exChips()}</section>
+  <section class="panel"><h2>記録のバックアップ</h2>
+    <p class="note">記録はこの端末のブラウザに保存されます。端末を替えるときは、下の文字列をコピーして、新しい端末で貼り付けて復元してください。</p>
+    <label class="lab" for="exp">書き出し</label><textarea id="exp" rows="3" readonly>${esc(json)}</textarea>
+    <div class="row"><button data-act="copy">コピー</button></div>
+    <label class="lab" for="imp">復元（貼り付け）</label><textarea id="imp" rows="3" placeholder="コピーした文字列を貼り付け"></textarea>
+    <div class="row"><button data-act="import">復元する</button></div>
+  </section>
+  <section class="panel"><h2>記録を消す</h2>
+    <p class="note">全問題の「あってた/まちがえた」の記録がなくなります。</p>
+    <div class="row">${confirmReset ? '<button class="danger" data-act="reset2">本当に消す</button><button data-act="reset0">やめる</button>' : '<button data-act="reset1">記録をリセット</button>'}</div>
+  </section>`;
+}
+
+function render() {
+  let h = '';
+  if (view === 'home') h = homeView();
+  else if (view === 'study') h = studyView();
+  else if (view === 'done') h = doneView();
+  else if (view === 'records') h = recordsView();
+  else if (view === 'settings') h = settingsView();
+  document.getElementById('app').innerHTML = '<main class="wrap">' + h + '</main>' + (toastMsg ? '<div class="toast" role="status">' + esc(toastMsg) + '</div>' : '');
+  if (view === 'study') {
+    document.querySelectorAll('.judge-btns button').forEach(x => { x.onclick = () => mark(x.dataset.act === 'ok'); });
+    if (errMsg) { const w = document.querySelector('.wrap'); if (w) w.insertAdjacentHTML('afterbegin', '<p class="hint">内部エラー: ' + esc(errMsg) + '</p>'); }
+    const ta = document.getElementById('ans');
+    if (ta) { ta.value = sess.input; if (!sess.revealed && window.matchMedia && !matchMedia('(pointer:coarse)').matches) ta.focus(); }
+  }
+}
+let toastT;
+function toast(m) { toastMsg = m; render(); clearTimeout(toastT); toastT = setTimeout(() => { toastMsg = ''; render(); }, 2600); }
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const a = b.dataset.act, v = b.dataset.v;
+  if (a === 'tab') { view = v; confirmReset = false; render(); window.scrollTo(0, 0); }
+  else if (a === 'start') startSession(v);
+  else if (a === 'reveal') reveal();
+  else if (a === 'ok' || a === 'ng') {
+    try { mark(a === 'ok'); } catch (err) { toast('エラー: ' + err.message); }
+  }
+  else if (a === 'undo') undo();
+  else if (a === 'quit') { view = 'home'; sess = null; render(); }
+  else if (a === 'ex') {
+    const i = S.settings.exs.indexOf(v);
+    if (i >= 0) { if (S.settings.exs.length > 1) S.settings.exs.splice(i, 1); } else S.settings.exs.push(v);
+    S.settings.exs.sort((x, y) => x - y); save(); render();
+  }
+  else if (a === 'exall') { S.settings.exs = ALL_EX.slice(); save(); render(); }
+  else if (a === 'size') {
+    const n = poolCards().length, cur = Math.min(S.settings.size, n);
+    S.settings.size = v === 'all' ? n : Math.max(1, Math.min(n, v[0] === '+' || v[0] === '-' ? cur + Number(v) : Number(v)));
+    save(); render();
+  }
+  else if (a === 'set') { S.settings[b.dataset.k] = Number(v); save(); render(); }
+  else if (a === 'copy') {
+    const ta = document.getElementById('exp');
+    const fb = () => { ta.focus(); ta.select(); toast('選択しました。コピーしてください。'); };
+    try { navigator.clipboard.writeText(ta.value).then(() => toast('コピーしました'), fb); } catch (err) { fb(); }
+  }
+  else if (a === 'import') {
+    try {
+      const o = JSON.parse(document.getElementById('imp').value.trim());
+      if (!o || typeof o.cards !== 'object') throw new Error('bad');
+      S = { v: 1, cards: o.cards, settings: Object.assign(defaults().settings, o.settings || {}), log: o.log || [] };
+      save(); toast('記録を復元しました');
+    } catch (err) { toast('復元できませんでした。コピーした文字列をそのまま貼り付けてください。'); }
+  }
+  else if (a === 'reset1') { confirmReset = true; render(); }
+  else if (a === 'reset0') { confirmReset = false; render(); }
+  else if (a === 'reset2') { S = defaults(); save(); confirmReset = false; toast('記録をリセットしました'); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'szin') {
+    const n = poolCards().length, x = parseInt(e.target.value, 10);
+    S.settings.size = Math.max(1, Math.min(n, isNaN(x) ? 20 : x)); save(); render();
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'ans' && sess) {
+    sess.input = e.target.value;
+    if (sess.revealed) {
+      const j = document.getElementById('judge');
+      if (j) j.innerHTML = diffHtml(BY_ID[sess.queue[sess.idx].id], sess.input);
+    }
+  }
+});
+document.addEventListener('keydown', e => {
+  if (view !== 'study' || !sess) return;
+  const inTa = e.target && e.target.tagName === 'TEXTAREA';
+  if (!sess.revealed) {
+    if ((!inTa && (e.key === ' ' || e.key === 'Enter')) || (inTa && e.key === 'Enter' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); reveal(); }
+  } else if (!inTa) {
+    if (e.key === '1' || e.key === 'ArrowLeft') mark(false);
+    else if (e.key === '2' || e.key === 'ArrowRight') mark(true);
+  }
+});
+let tx = 0, ty = 0;
+document.addEventListener('touchstart', e => { const t = e.touches[0]; if (t) { tx = t.clientX; ty = t.clientY; } }, { passive: true });
+document.addEventListener('touchend', e => {
+  const t = e.changedTouches[0];
+  if (!t || Math.abs(t.clientX - tx) > 12 || Math.abs(t.clientY - ty) > 12) return;
+  const b = e.target.closest && e.target.closest('[data-act="ok"],[data-act="ng"],[data-act="reveal"]');
+  if (!b) return;
+  e.preventDefault();
+  const a = b.dataset.act;
+  if (a === 'reveal') reveal(); else mark(a === 'ok');
+}, { passive: false });
+window.addEventListener('error', e => { try { toast('エラー: ' + (e.message || '')); } catch (x) {} });
+render();
+initDb();
+</script>
+
+
+</body></html>
